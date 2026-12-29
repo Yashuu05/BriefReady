@@ -1,0 +1,280 @@
+@import url("https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:wght@600;800&display=swap");
+@import "tailwindcss";
+
+@theme {
+  --color-paper: #f6f8f3;
+  --color-sheet: #ffffff;
+  --color-ink: #2b1830;
+  --color-ink-soft: #66556b;
+  --color-plum: #5a1e5c;
+  --color-confirmed: #c8ee5a;
+  --color-confirmed-ink: #35641f;
+  --color-unclear: #ffbe2e;
+  --color-unclear-ink: #7f5000;
+  --color-missing: #b8235a;
+  --color-rule: #dce2d5;
+  --font-display: "Bricolage Grotesque", system-ui, sans-serif;
+  --font-body: "Atkinson Hyperlegible", Verdana, sans-serif;
+  --ease-pen: cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-body);
+    overflow-x: clip;
+  }
+
+  body {
+    overflow-x: clip;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--color-plum);
+    outline-offset: 2px;
+  }
+}
+
+/* Skip link */
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  z-index: 100;
+  background: var(--color-ink);
+  color: var(--color-sheet);
+  padding: 0.75rem 1.25rem;
+  font-weight: 700;
+  border-radius: 0 0 8px 0;
+}
+
+.skip-link:focus {
+  left: 0;
+}
+
+/* Brand highlighter stroke behind "Ready" */
+.logo-highlight {
+  background: linear-gradient(var(--color-confirmed), var(--color-confirmed))
+    no-repeat 0 82% / 100% 58%;
+  padding-inline: 0.1em;
+}
+
+/* Document sheet with folded top-right corner */
+.doc-sheet {
+  position: relative;
+  background: var(--color-sheet);
+  border: 1.5px solid var(--color-ink);
+  border-radius: 4px;
+  clip-path: polygon(0 0, calc(100% - 28px) 0, 100% 28px, 100% 100%, 0 100%);
+}
+
+.doc-sheet::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 28px;
+  height: 28px;
+  background: linear-gradient(
+    225deg,
+    var(--color-paper) 50%,
+    var(--color-rule) 50%
+  );
+  border-left: 1.5px solid var(--color-ink);
+  border-bottom: 1.5px solid var(--color-ink);
+  border-bottom-left-radius: 3px;
+  transition: width 180ms var(--ease-pen), height 180ms var(--ease-pen);
+  pointer-events: none;
+}
+
+.doc-sheet:hover::before {
+  width: 34px;
+  height: 34px;
+}
+
+.doc-sheet-flat {
+  position: relative;
+  background: var(--color-sheet);
+  border: 1.5px solid var(--color-ink);
+  border-radius: 4px;
+}
+
+/* Pill buttons with solid 4px offset shadow */
+.btn-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  border-radius: 9999px;
+  border: 1.5px solid var(--color-ink);
+  font-weight: 700;
+  line-height: 1.2;
+  cursor: pointer;
+  box-shadow: 0 4px 0 0 var(--color-ink);
+  transition: transform 100ms var(--ease-pen), box-shadow 100ms var(--ease-pen);
+}
+
+.btn-pill:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 5px 0 0 var(--color-ink);
+}
+
+.btn-pill:active {
+  transform: translateY(4px);
+  box-shadow: 0 0 0 0 var(--color-ink);
+}
+
+/* Question slip with perforated top edge */
+.question-slip {
+  position: relative;
+  background: var(--color-sheet);
+  border: 1.5px solid var(--color-ink);
+  border-top: 2px dashed var(--color-ink-soft);
+  border-radius: 0;
+}
+
+/* Confirmed lime highlighter sweep */
+.mark-confirmed {
+  background: linear-gradient(var(--color-confirmed), var(--color-confirmed))
+    no-repeat 0 78% / 0% 72%;
+  transition: background-size 600ms var(--ease-pen), opacity 180ms ease;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+  padding-inline: 0.14em;
+  margin-inline: -0.06em;
+  border-radius: 3px;
+}
+
+.is-confirmed-marked .mark-confirmed {
+  background-size: 100% 72%;
+}
+
+/* Unclear amber wavy underline */
+.mark-unclear {
+  position: relative;
+  transition: opacity 180ms ease;
+  padding-bottom: 0.16em;
+}
+
+.mark-unclear-wave {
+  position: absolute;
+  left: -2px;
+  right: -2px;
+  bottom: -2px;
+  width: calc(100% + 4px);
+  height: 10px;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.mark-unclear-path {
+  fill: none;
+  stroke: var(--color-unclear);
+  stroke-width: 3.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 240;
+  stroke-dashoffset: 240;
+  transition: stroke-dashoffset 500ms var(--ease-pen);
+}
+
+.is-unclear-marked .mark-unclear-path {
+  stroke-dashoffset: 0;
+}
+
+/* Missing dashed slot drop */
+.missing-slot {
+  border: 2px dashed var(--color-missing);
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--color-sheet) 82%, var(--color-missing) 5%);
+  opacity: 0;
+  transform: translateY(-16px) rotate(0deg);
+  transition:
+    opacity 350ms var(--ease-pen),
+    transform 350ms var(--ease-pen),
+    background-color 150ms ease;
+}
+
+.missing-slot.is-visible {
+  opacity: 1;
+  transform: translateY(0) rotate(var(--slot-tilt, -1.5deg));
+}
+
+.missing-slot.is-visible:hover,
+.missing-slot.is-visible[aria-pressed="true"] {
+  background: color-mix(in srgb, var(--color-sheet) 76%, var(--color-missing) 12%);
+}
+
+/* Sheet slide up on tab change */
+@keyframes sheetSlideUp {
+  from {
+    opacity: 0.65;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-sheet-slide {
+  animation: sheetSlideUp 220ms var(--ease-pen) both;
+}
+
+/* Step visual subtle entrance */
+@keyframes stepLineIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-line-in {
+  animation: stepLineIn 280ms var(--ease-pen) both;
+}
+
+/* Scrollbar hiding for horizontal sample tabs on narrow mobile */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+
+  .mark-confirmed {
+    background-size: 100% 72%;
+  }
+
+  .mark-unclear-path {
+    stroke-dashoffset: 0;
+  }
+
+  .missing-slot {
+    opacity: 1;
+    transform: translateY(0) rotate(var(--slot-tilt, -1.5deg));
+  }
+}
