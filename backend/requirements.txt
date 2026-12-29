@@ -1,0 +1,9 @@
+langgraph
+langchain
+langchain-ollama
+langchain-groq
+langchain-google-genai
+dotenv
+fastapi
+httpx
+uvicorn[standard]

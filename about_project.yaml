@@ -1,0 +1,21 @@
+project_details:
+  name: BriefReady
+  description: BriefReady is an AI-assisted web application that converts informal client project requests into structured, editable project briefs.
+  start_date: 29-12-2026
+  end_date: None
+  status: active 
+  author: Yash Chillal
+  version: 1.0.0
+  license: NA
+  project_type: open source
+  
+  author_details:
+    name: Yash Chilla
+    contact: chillalyash2005@gmail.com
+    github: https://www.github.com/Yashuu05/
+  
+  event_details:
+    name: Code Of Duty
+    organizer: WeCodeCoders
+    start_date: 29-12-2026
+    end_date: 1-01-2027  
