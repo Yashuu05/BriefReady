@@ -5,9 +5,17 @@ import type {
   WorkflowApiResponse,
 } from "../types/workspace";
 
-const API_BASE_URL = (
+const configuredBase = (
   import.meta.env.VITE_API_BASE_URL as string | undefined
-)?.replace(/\/+$/, "") ?? "http://127.0.0.1:8000";
+)?.replace(/\/+$/, "");
+
+// When running on the Vite dev server (:5173), target the local FastAPI server.
+// When served by FastAPI (or deployed behind the same origin), use relative URLs.
+const API_BASE_URL =
+  configuredBase ??
+  (typeof window !== "undefined" && window.location.port === "5173"
+    ? "http://127.0.0.1:8000"
+    : "");
 
 export class WorkflowApiError extends Error {
   status: number;

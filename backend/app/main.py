@@ -514,9 +514,11 @@ if STATIC_DIR is not None:
     if assets_dir.is_dir():
         app.mount("/assets", StaticFiles(directory=assets_dir), name="assets")
 
+    _NO_CACHE_HEADERS = {"Cache-Control": "no-cache, no-store, must-revalidate"}
+
     @app.get("/", include_in_schema=False)
     async def serve_index():
-        return FileResponse(STATIC_DIR / "index.html")
+        return FileResponse(STATIC_DIR / "index.html", headers=_NO_CACHE_HEADERS)
 
     @app.get("/{full_path:path}", include_in_schema=False)
     async def serve_spa(full_path: str):
@@ -524,11 +526,11 @@ if STATIC_DIR is not None:
         try:
             candidate.relative_to(STATIC_DIR.resolve())
         except ValueError:
-            return FileResponse(STATIC_DIR / "index.html")
+            return FileResponse(STATIC_DIR / "index.html", headers=_NO_CACHE_HEADERS)
 
         if candidate.is_file():
             return FileResponse(candidate)
-        return FileResponse(STATIC_DIR / "index.html")
+        return FileResponse(STATIC_DIR / "index.html", headers=_NO_CACHE_HEADERS)
 else:
 
     @app.get("/", tags=["Meta"])
