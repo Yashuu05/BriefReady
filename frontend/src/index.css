@@ -278,3 +278,49 @@
     transform: translateY(0) rotate(var(--slot-tilt, -1.5deg));
   }
 }
+
+/* Calm active step pulse for workflow progress */
+@keyframes calmPulse {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.22);
+    opacity: 0.72;
+  }
+}
+
+.workflow-dot-active {
+  animation: calmPulse 1.6s var(--ease-pen) infinite;
+}
+
+/* Print stylesheet for Save as PDF */
+@media print {
+  body,
+  html {
+    background: #ffffff !important;
+    color: #2b1830 !important;
+  }
+
+  .print-hidden {
+    display: none !important;
+  }
+
+  .print-block {
+    display: block !important;
+  }
+
+  .doc-sheet,
+  .doc-sheet-flat,
+  .question-slip {
+    clip-path: none !important;
+    box-shadow: none !important;
+    break-inside: avoid;
+  }
+
+  .doc-sheet::before {
+    display: none !important;
+  }
+}

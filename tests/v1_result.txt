@@ -1,0 +1,97 @@
+2026-12-30 13:00:39 | INFO     | briefready.test_workflow_v1 | === BriefReady Workflow v1 Test Started ===
+2026-12-30 13:00:39 | INFO     | briefready.test_workflow_v1 | Thread ID: test-v1-22b49736
+2026-12-30 13:00:39 | INFO     | briefready.test_workflow_v1 | Original request: 'I need a modern restaurant website with online ordering, ASAP.'
+2026-12-30 13:00:39 | INFO     | briefready.test_workflow_v1 | Workflow graph compiled successfully.
+2026-12-30 13:00:39 | INFO     | backend.core.workflow.node | Invoking 'classifier' agent with candidate 1/2 (openai/gpt-oss-120b).
+2026-12-30 13:00:40 | INFO     | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-30 13:00:40 | INFO     | backend.core.workflow.node | Classification complete: 2 confirmed, 2 unclear, 7 missing, 0 unverified dropped.
+2026-12-30 13:00:40 | INFO     | backend.core.workflow.node | Invoking 'freelancer' agent with candidate 1/2 (openai/gpt-oss-120b).
+2026-12-30 13:00:42 | INFO     | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-30 13:00:42 | INFO     | backend.core.workflow.node | Questionnaire complete: 6 high_priority, 5 important, 5 additional.
+2026-12-30 13:00:42 | INFO     | briefready.test_workflow_v1 | Workflow completed in 3.27s.
+2026-12-30 13:00:42 | INFO     | briefready.test_workflow_v1 | Result state keys: ['original_request', 'thread_id', 'requirement_analysis', 'questions', 'unverified_findings']
+2026-12-30 13:00:42 | INFO     | briefready.test_workflow_v1 | Requirement analysis summary -> confirmed=2, unclear=2, missing=7, unverified_dropped=0
+2026-12-30 13:00:42 | INFO     | briefready.test_workflow_v1 | Questionnaire summary -> high_priority=6, important=5, additional=5
+2026-12-30 13:00:42 | INFO     | briefready.test_workflow_v1 | Full requirement analysis:
+{
+  "confirmed": [
+    {
+      "item": "Restaurant website",
+      "evidence": "restaurant website",
+      "explanation": "Client explicitly requests a website for a restaurant."
+    },
+    {
+      "item": "Online ordering",
+      "evidence": "online ordering",
+      "explanation": "Client explicitly wants online ordering functionality."
+    }
+  ],
+  "unclear": [
+    {
+      "item": "Modern design",
+      "evidence": "modern",
+      "explanation": "The term 'modern' is subjective and not defined."
+    },
+    {
+      "item": "Timeline",
+      "evidence": "ASAP",
+      "explanation": "The request for ASAP is vague without a specific deadline."
+    }
+  ],
+  "missing": [
+    {
+      "item": "Number of pages",
+      "reason": "The request does not specify how many pages the website should contain."
+    },
+    {
+      "item": "Menu content ownership",
+      "reason": "It is unclear who will provide and maintain the restaurant menu items."
+    },
+    {
+      "item": "Payment gateway selection",
+      "reason": "No payment processor or gateway is identified for online orders."
+    },
+    {
+      "item": "Delivery area definition",
+      "reason": "The geographic area for delivery or pickup is not specified."
+    },
+    {
+      "item": "Hosting and domain provision",
+      "reason": "No information on who will supply hosting or a domain name."
+    },
+    {
+      "item": "Content management responsibility",
+      "reason": "It is not stated who will update site content after launch."
+    },
+    {
+      "item": "Integration with existing POS system",
+      "reason": "No details on whether the ordering system must connect to a point\u2011of\u2011sale system."
+    }
+  ]
+}
+2026-12-30 13:00:42 | INFO     | briefready.test_workflow_v1 | Full generated questions:
+{
+  "high_priority": [
+    "What is the exact launch date you need the site ready by?",
+    "Which payment gateway would you like to use for online orders?",
+    "What delivery or pickup area should be offered to customers?",
+    "Do you need the ordering system to integrate with an existing POS?",
+    "How many pages do you envision for the website?",
+    "Who will provide the menu items and keep them updated?"
+  ],
+  "important": [
+    "Can you describe the modern look you prefer or share example sites?",
+    "Who will be responsible for updating site content after launch?",
+    "Will you provide hosting and a domain, or should we arrange them?",
+    "Do you have a logo and brand colors ready for the design?",
+    "Will you supply photos of the restaurant and dishes?"
+  ],
+  "additional": [
+    "Do you need any special features like reservation booking or loyalty program?",
+    "Are there any accessibility requirements we should consider?",
+    "Would you like social media integration (e.g., Instagram feed)?",
+    "Do you have any preferred language(s) for the site?",
+    "Is there a need for a blog or news section?"
+  ]
+}
+2026-12-30 13:00:42 | INFO     | briefready.test_workflow_v1 | === BriefReady Workflow v1 Test Finished ===
