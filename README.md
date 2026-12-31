@@ -17,7 +17,7 @@
 
 </div>
 
-#### LINK: <u>https://www.google.com</u>
+#### LINK: <u>https://briefready-web.yashvary13.workers.dev</u>
 #### Demo LINK: <u>https://www.google.com</u>
 
 ## Team Details:
