@@ -2,7 +2,7 @@ langgraph
 langchain
 langchain-groq
 langchain-google-genai
-python-dotenv
+python-python-dotenv
 fastapi
 httpx
 uvicorn[standard]
